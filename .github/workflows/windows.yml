@@ -1,0 +1,21 @@
+name: Build Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Creer l'exe
+        shell: powershell
+        run: |
+          Install-Module -Name ps2exe -Repository PSGallery -Scope CurrentUser -Force -AllowClobber
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Invoke-ps2exe -inputFile RappelMinuteur.ps1 -outputFile dist\RappelMinuteur.exe -noConsole -STA -title "Rappel Minuteur" -version 1.0.0.0
+          if (-not (Test-Path dist\RappelMinuteur.exe)) { throw "exe non cree" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RappelMinuteur-Windows
+          path: dist/
