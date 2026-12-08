@@ -1,0 +1,18 @@
+name: Build DMG
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler et créer le DMG
+        run: |
+          chmod +x build.sh
+          ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RappelMinuteur-dmg
+          path: build/RappelMinuteur.dmg
